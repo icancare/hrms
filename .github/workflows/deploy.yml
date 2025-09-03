@@ -111,7 +111,7 @@ jobs:
             # Final health check
             echo "🏥 Final health check..."
             sleep 5  # Wait for services to start
-            curl -f http://localhost/api/method/ping || {
+            curl -f https://health.dev.icancare.com/api/method/ping || {
                 echo "❌ Site not responding after HRMS deployment!"
                 echo "🚨 CRITICAL: Manual check required!"
                 exit 1
@@ -127,7 +127,7 @@ jobs:
           password: ${{ secrets.SERVER_PASSWORD }}
           script: |
             echo "🔍 Verifying HRMS deployment..."
-            curl -f http://localhost/api/method/ping || echo "❌ Server not responding"
+            curl -f https://health.dev.icancare.com/api/method/ping || echo "❌ Server not responding"
             echo "✅ HRMS deployment verification completed"
             
       - name: Notify Success
@@ -140,3 +140,4 @@ jobs:
         if: failure()
         run: |
           echo "❌ HRMS deployment failed! Check the logs above."
+
